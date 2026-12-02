@@ -1,0 +1,28 @@
+name: Windows PowerShell 5.1
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Syntax, BOM and privacy checks
+        shell: powershell
+        run: .\tests\Test-Syntax.ps1
+
+      - name: Core tests
+        shell: powershell
+        run: .\tests\Test-Core.ps1
+
+      - name: Diagnostic smoke test
+        shell: powershell
+        run: |
+          $output = & .\claude-guard.ps1 -Diagnose -Force 2>&1 | Out-String
+          $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

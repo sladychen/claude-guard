@@ -1,0 +1,13 @@
+# Local configuration and state
+config.ini
+state.ini
+
+# Logs and build output
+*.log
+dist/
+
+# Editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
